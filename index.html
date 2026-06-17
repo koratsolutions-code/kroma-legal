@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kroma — Privacidad y Términos</title>
+<meta name="description" content="Política de privacidad y términos y condiciones de Kroma: Daily Color Puzzle, por Korat Solutions." />
+<style>
+  :root {
+    --bg: #0C2238;
+    --surface: #122c45;
+    --line: rgba(159,180,198,0.18);
+    --ink: #EAF3FA;
+    --ink2: #C2D2E0;
+    --ink3: #9FB4C6;
+    --accent: #00E0BD;
+    --accent-soft: rgba(0,224,189,0.12);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    padding: 0 20px 80px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { padding: 40px 0 24px; text-align: center; }
+  .brand {
+    font-size: 34px; font-weight: 800; letter-spacing: 2px;
+    color: var(--ink); margin: 0;
+  }
+  .brand span { color: var(--accent); }
+  .sub { color: var(--ink3); font-size: 14px; margin-top: 6px; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin: 20px 0 8px;
+  }
+  .group { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 4px; border: 1px solid var(--line); }
+  .group button {
+    border: 0; background: transparent; color: var(--ink3);
+    font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .group button.active { background: var(--accent); color: #03201b; }
+  .updated { text-align: center; color: var(--ink3); font-size: 12.5px; margin: 14px 0 28px; }
+  .intro {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px; color: var(--ink2); font-size: 15px; margin-bottom: 28px;
+  }
+  h2 {
+    color: var(--ink); font-size: 18px; margin: 30px 0 10px;
+    padding-top: 6px;
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line);
+    text-align: center; color: var(--ink3); font-size: 13px;
+  }
+  footer .mail { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="brand">KR<span>O</span>MA</h1>
+    <div class="sub">Daily Color Puzzle · Korat Solutions</div>
+    <div class="controls">
+      <div class="group" id="docGroup">
+        <button data-doc="privacy" class="active"></button>
+        <button data-doc="terms"></button>
+      </div>
+      <div class="group" id="langGroup">
+        <button data-lang="es" class="active">Español</button>
+        <button data-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content"><!-- render dinámico --></main>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+// ⚠️ Contenido espejo de src/i18n/legal.ts. Si editas el legal de la app,
+// actualiza también este archivo (o regéneralo) para mantenerlos sincronizados.
+const LEGAL = {
+  es: {
+    privacy: {
+      title: "Política de privacidad",
+      updated: "Última actualización: Junio 2026",
+      intro: "En Kroma nos comprometemos a proteger tu privacidad. Esta política describe qué información recopilamos, cómo la usamos y cómo la protegemos.",
+      sections: [
+        { title: "1. Información que recopilamos", body: "Al crear una cuenta: nombre de usuario y dirección de correo electrónico.\n\nDatos de juego: puzzles jugados, resultados, intentos, estadísticas y racha.\n\nSi juegas como invitado, toda tu información permanece únicamente en tu dispositivo." },
+        { title: "2. Cómo usamos tu información", body: "• Guardar tu progreso y estadísticas de juego.\n• Mantenerte conectado entre sesiones.\n• Calcular la racha y los mejores resultados.\n• Mejorar la experiencia de la aplicación.\n\nNo utilizamos tu información para publicidad de terceros ni la vendemos a ninguna empresa." },
+        { title: "3. Almacenamiento y seguridad", body: "Tu información se almacena de forma segura en servidores de Supabase (alojados en la Unión Europea). Utilizamos cifrado en tránsito (HTTPS/TLS) y en reposo.\n\nEl acceso a tus datos está protegido por Row Level Security (RLS): ningún otro usuario puede leer ni modificar tu información." },
+        { title: "4. Tus derechos", body: "Tienes derecho a:\n• Acceder a tus datos personales.\n• Corregir información incorrecta.\n• Eliminar tu cuenta y todos tus datos.\n• Exportar tus datos de juego.\n\nPara ejercer cualquiera de estos derechos, contacta con nosotros a través de la opción \"Contacto y soporte\" en Ajustes." },
+        { title: "5. Cookies y almacenamiento local", body: "Kroma utiliza AsyncStorage en tu dispositivo para guardar preferencias y el progreso del modo invitado. No utilizamos cookies de rastreo ni tecnologías de seguimiento entre aplicaciones." },
+        { title: "6. Menores de edad", body: "Kroma no está dirigida a menores de 13 años. No recopilamos intencionalmente información de niños. Si eres padre o tutor y crees que tu hijo ha proporcionado datos personales, contáctanos para eliminarlos." },
+        { title: "7. Cambios en esta política", body: "Podemos actualizar esta política ocasionalmente. Te notificaremos de cambios significativos mediante un aviso en la aplicación. El uso continuado de Kroma tras los cambios implica la aceptación de la nueva política." },
+        { title: "8. Contacto", body: "Para cualquier pregunta sobre esta política de privacidad, contáctanos en:\nkoratsolutions@gmail.com" }
+      ]
+    },
+    terms: {
+      title: "Términos y condiciones",
+      updated: "Última actualización: Junio 2026",
+      intro: "Al usar Kroma aceptas estos términos. Por favor, léelos antes de jugar. Si no estás de acuerdo, no utilices la aplicación.",
+      sections: [
+        { title: "1. Descripción del servicio", body: "Kroma: Daily Color Puzzle es una aplicación de juego de lógica de colores, disponible en iOS y Android. El servicio incluye un puzzle diario gratuito, estadísticas de progreso y sincronización opcional de cuenta.\n\nKorat Solutions se reserva el derecho de modificar, suspender o interrumpir el servicio en cualquier momento." },
+        { title: "2. Cuentas de usuario", body: "Puedes usar Kroma como invitado (sin cuenta) o registrarte con tu correo electrónico.\n\nEres responsable de:\n• Mantener la confidencialidad de tu contraseña.\n• Todas las actividades realizadas desde tu cuenta.\n• Proporcionar información veraz al registrarte.\n\nKorat Solutions puede suspender cuentas que violen estos términos." },
+        { title: "3. Uso aceptable", body: "Está prohibido:\n• Intentar vulnerar los sistemas de seguridad.\n• Usar herramientas automatizadas para obtener ventajas en el juego.\n• Compartir el patrón secreto del puzzle antes de que expire.\n• Hacer scraping del contenido de la aplicación.\n• Suplantar la identidad de otros usuarios." },
+        { title: "4. Propiedad intelectual", body: "Todo el contenido de Kroma — incluyendo diseño, lógica de juego, gráficos, texto y código — es propiedad de Korat Solutions y está protegido por las leyes de propiedad intelectual.\n\nSe te otorga una licencia limitada, no exclusiva e intransferible para usar la aplicación con fines personales y no comerciales." },
+        { title: "5. Contenido del usuario", body: "Si compartes resultados del juego (función de compartir), confirmas que el contenido no infringe derechos de terceros ni contiene material ofensivo.\n\nKorat Solutions no se responsabiliza por el contenido compartido por usuarios en plataformas externas." },
+        { title: "6. Limitación de responsabilidad", body: "Kroma se proporciona \"tal cual\" y \"según disponibilidad\", sin garantías de ningún tipo, ya sean expresas o implícitas, incluidas, entre otras, las garantías implícitas de comerciabilidad, idoneidad para un fin determinado y no infracción. Korat Solutions no garantiza que la aplicación esté libre de errores ni disponible de forma ininterrumpida.\n\nEn la máxima medida permitida por la ley aplicable, en ningún caso Korat Solutions será responsable por daños indirectos, incidentales, especiales, consecuentes o punitivos, ni por la pérdida de datos, beneficios o reputación, derivados del uso o la imposibilidad de uso de la aplicación.\n\nNada en esta sección limita la responsabilidad que no pueda excluirse o limitarse conforme a la ley aplicable." },
+        { title: "7. Eliminación de cuenta", body: "Puedes eliminar tu cuenta en cualquier momento desde Ajustes > Cuenta > Eliminar cuenta. Esta acción es irreversible y eliminará permanentemente todos tus datos de nuestros servidores dentro de los 30 días siguientes a la solicitud." },
+        { title: "8. Ley aplicable", body: "Estos términos se rigen e interpretan de acuerdo con las leyes de la República del Ecuador, sin atender a sus normas sobre conflicto de leyes. Cualquier disputa que surja de o se relacione con estos términos se someterá a la jurisdicción exclusiva de los tribunales competentes de Guayaquil, Ecuador.\n\nSi accedes a la aplicación desde otra jurisdicción, eres responsable de cumplir con las leyes locales aplicables. Nada en estos términos limita los derechos de consumidor de carácter imperativo que te otorguen las leyes de tu país de residencia." },
+        { title: "9. Contacto", body: "Para preguntas sobre estos términos:\nkoratsolutions@gmail.com\n\nKorat Solutions\nGuayaquil, Ecuador" }
+      ]
+    }
+  },
+  en: {
+    privacy: {
+      title: "Privacy Policy",
+      updated: "Last updated: June 2026",
+      intro: "At Kroma we are committed to protecting your privacy. This policy describes what information we collect, how we use it and how we protect it.",
+      sections: [
+        { title: "1. Information we collect", body: "When you create an account: username and email address.\n\nGame data: puzzles played, results, attempts, statistics and streak.\n\nIf you play as a guest, all of your information stays solely on your device." },
+        { title: "2. How we use your information", body: "• To save your game progress and statistics.\n• To keep you signed in across sessions.\n• To calculate your streak and best results.\n• To improve the app experience.\n\nWe do not use your information for third-party advertising, nor do we sell it to any company." },
+        { title: "3. Storage and security", body: "Your information is stored securely on Supabase servers (hosted in the European Union). We use encryption in transit (HTTPS/TLS) and at rest.\n\nAccess to your data is protected by Row Level Security (RLS): no other user can read or modify your information." },
+        { title: "4. Your rights", body: "You have the right to:\n• Access your personal data.\n• Correct inaccurate information.\n• Delete your account and all your data.\n• Export your game data.\n\nTo exercise any of these rights, contact us through the \"Contact & support\" option in Settings." },
+        { title: "5. Cookies and local storage", body: "Kroma uses AsyncStorage on your device to save preferences and guest-mode progress. We do not use tracking cookies or cross-app tracking technologies." },
+        { title: "6. Minors", body: "Kroma is not directed at children under 13. We do not knowingly collect information from children. If you are a parent or guardian and believe your child has provided personal data, contact us to delete it." },
+        { title: "7. Changes to this policy", body: "We may update this policy occasionally. We will notify you of significant changes through an in-app notice. Continued use of Kroma after the changes implies acceptance of the new policy." },
+        { title: "8. Contact", body: "For any questions about this privacy policy, contact us at:\nkoratsolutions@gmail.com" }
+      ]
+    },
+    terms: {
+      title: "Terms & Conditions",
+      updated: "Last updated: June 2026",
+      intro: "By using Kroma you accept these terms. Please read them before playing. If you do not agree, do not use the app.",
+      sections: [
+        { title: "1. Service description", body: "Kroma: Daily Color Puzzle is a color-logic game app available on iOS and Android. The service includes a free daily puzzle, progress statistics and optional account sync.\n\nKorat Solutions reserves the right to modify, suspend or discontinue the service at any time." },
+        { title: "2. User accounts", body: "You can use Kroma as a guest (no account) or register with your email address.\n\nYou are responsible for:\n• Keeping your password confidential.\n• All activity carried out from your account.\n• Providing accurate information when registering.\n\nKorat Solutions may suspend accounts that violate these terms." },
+        { title: "3. Acceptable use", body: "It is prohibited to:\n• Attempt to breach the security systems.\n• Use automated tools to gain an advantage in the game.\n• Share the secret puzzle pattern before it expires.\n• Scrape the app content.\n• Impersonate other users." },
+        { title: "4. Intellectual property", body: "All Kroma content — including design, game logic, graphics, text and code — is the property of Korat Solutions and is protected by intellectual property laws.\n\nYou are granted a limited, non-exclusive and non-transferable license to use the app for personal, non-commercial purposes." },
+        { title: "5. User content", body: "If you share game results (share feature), you confirm that the content does not infringe third-party rights or contain offensive material.\n\nKorat Solutions is not responsible for content shared by users on external platforms." },
+        { title: "6. Limitation of liability", body: "Kroma is provided \"as is\" and \"as available\", without warranties of any kind, whether express or implied, including but not limited to the implied warranties of merchantability, fitness for a particular purpose and non-infringement. Korat Solutions does not warrant that the app will be error-free or available without interruption.\n\nTo the maximum extent permitted by applicable law, in no event shall Korat Solutions be liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of data, profits or goodwill, arising from or relating to your use of, or inability to use, the app.\n\nNothing in this section limits liability that cannot be excluded or limited under applicable law." },
+        { title: "7. Account deletion", body: "You can delete your account at any time from Settings > Account > Delete account. This action is irreversible and will permanently delete all your data from our servers within 30 days of the request." },
+        { title: "8. Governing law", body: "These terms are governed by and construed in accordance with the laws of the Republic of Ecuador, without regard to its conflict-of-law principles. Any dispute arising out of or relating to these terms shall be subject to the exclusive jurisdiction of the competent courts of Guayaquil, Ecuador.\n\nIf you access the app from another jurisdiction, you are responsible for complying with applicable local laws. Nothing in these terms limits any mandatory consumer rights granted to you by the laws of your country of residence." },
+        { title: "9. Contact", body: "For questions about these terms:\nkoratsolutions@gmail.com\n\nKorat Solutions\nGuayaquil, Ecuador" }
+      ]
+    }
+  }
+};
+
+const FOOTER = {
+  es: 'Kroma · Korat Solutions · Guayaquil, Ecuador · <span class="mail">koratsolutions@gmail.com</span>',
+  en: 'Kroma · Korat Solutions · Guayaquil, Ecuador · <span class="mail">koratsolutions@gmail.com</span>'
+};
+const DOC_LABELS = {
+  es: { privacy: "Privacidad", terms: "Términos" },
+  en: { privacy: "Privacy", terms: "Terms" }
+};
+
+let state = { lang: "es", doc: "privacy" };
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// Convierte el cuerpo (con \n\n = párrafos, \n = líneas, • = viñetas) en HTML.
+function renderBody(body) {
+  return body.split("\n\n").map(block => {
+    const lines = block.split("\n");
+    const isList = lines.every(l => l.trim().startsWith("•"));
+    if (isList) {
+      const items = lines.map(l => "<li>" + esc(l.replace(/^•\s*/, "")) + "</li>").join("");
+      return "<ul>" + items + "</ul>";
+    }
+    return "<p>" + lines.map(esc).join("<br>") + "</p>";
+  }).join("");
+}
+
+function render() {
+  const doc = LEGAL[state.lang][state.doc];
+  document.documentElement.lang = state.lang;
+  let html = "";
+  html += '<div class="updated">' + esc(doc.updated) + "</div>";
+  html += '<div class="intro">' + esc(doc.intro) + "</div>";
+  for (const s of doc.sections) {
+    html += "<h2>" + esc(s.title) + "</h2>" + renderBody(s.body);
+  }
+  document.getElementById("content").innerHTML = html;
+  document.getElementById("footer").innerHTML = FOOTER[state.lang];
+
+  // labels de los botones de documento según idioma
+  const labels = DOC_LABELS[state.lang];
+  document.querySelectorAll("#docGroup button").forEach(b => {
+    b.textContent = labels[b.dataset.doc];
+    b.classList.toggle("active", b.dataset.doc === state.doc);
+  });
+  document.querySelectorAll("#langGroup button").forEach(b => {
+    b.classList.toggle("active", b.dataset.lang === state.lang);
+  });
+  document.title = "Kroma — " + doc.title;
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("docGroup").addEventListener("click", e => {
+  if (e.target.dataset.doc) { state.doc = e.target.dataset.doc; render(); }
+});
+document.getElementById("langGroup").addEventListener("click", e => {
+  if (e.target.dataset.lang) { state.lang = e.target.dataset.lang; render(); }
+});
+
+// Deep link opcional: index.html#terms / #privacy / #en
+(function initFromHash() {
+  const h = (location.hash || "").replace("#", "").toLowerCase();
+  if (h.includes("terms")) state.doc = "terms";
+  if (h.includes("privacy")) state.doc = "privacy";
+  if (h.includes("en")) state.lang = "en";
+  if (h.includes("es")) state.lang = "es";
+})();
+
+render();
+</script>
+</body>
+</html>
