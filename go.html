@@ -22,20 +22,24 @@
     <div id="cta">
       <a class="btn" id="store" href="#">Descargar</a>
     </div>
+    <p id="ios-soon" hidden>Muy pronto en iPhone y iPad.<br /><span lang="en">Coming soon to iPhone and iPad.</span></p>
     <a class="alt" id="android" href="https://play.google.com/store/apps/details?id=com.koratsolutions.kroma">Google Play</a>
-    <a class="alt" id="ios" href="https://apps.apple.com/app/id0000000000">App Store</a>
   </div>
 <script>
-  // Enlaces de tienda — mantener en sync con src/features/share/storeLinks.ts
   var ANDROID = "https://play.google.com/store/apps/details?id=com.koratsolutions.kroma";
-  var IOS = "https://apps.apple.com/app/id0000000000"; // ← reemplazar con el id real
+  var IOS = ""; // App Store URL; while it is empty, iPhone and iPad see the "coming soon" message.
   var ua = navigator.userAgent || navigator.vendor || "";
-  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  // iPadOS identifies itself as a Mac, so the touch points tell them apart.
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var isAndroid = /android/i.test(ua);
-  var target = isIOS ? IOS : ANDROID; // desktop → Play por defecto
-  document.getElementById("store").href = target;
-  // Redirección automática en móvil al store correcto.
-  if (isIOS || isAndroid) { location.replace(target); }
+  var target = isIOS ? IOS : ANDROID; // Desktop opens Google Play.
+  if (target) {
+    document.getElementById("store").href = target;
+    if (isIOS || isAndroid) { location.replace(target); } // Phones go straight to their store.
+  } else {
+    document.getElementById("cta").hidden = true;
+    document.getElementById("ios-soon").hidden = false;
+  }
 </script>
 </body>
 </html>
